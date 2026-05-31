@@ -1,0 +1,141 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by myeya</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 31 Mayo 2026 </h3>
+    <h4>💌 Mi Hermosa coni </h4>
+    <p>
+      Ya son 7 meses a tu lado mi vida y quiero decirte lo mucho que amo estar contigo
+      y que a pesar de que estemos a la distancia, nada me impedira demostrate todo lo que siento por ti,
+      porque aunque no pueda abrazarte, besarte o solo estar contigo, siempre te llevo en mi corazon. 
+    </p>
+    <p>
+      Contigo aprendí lo que es el amor, aprendí lo mucho que puedo llegar a extrañar a alguien
+      y por sobre todas las cosas, entendí que ya no estoy solo. Desde chico creí que no habría nadie 
+      para mi, que estaba destinado a estar solo simplemente porque pensaba que no podría amar a alguien,
+      que no podría sentir algo por alguien, hasta que llegaste tu. No se como explicarlo, pero la forma
+      en que conecte contigo, nunca lo había sentido, rompiste todos los pensamientos que tenia hacia mi y
+      abriste una puerta que nunca vi, al principio tenia miedo porque nunca y verdaderamente nunca había sentido 
+      algo así y estaba confundido, porque siempre pensé que no podría amar, pero llegaste tu y cambiaste mi forma
+      de ver las cosas, porque una noche dije "Creo que la amo" y a partir de ese momento te entregue mi corazon,
+      y descubrí que en verdad si podía amar, si podía sentir algo por alguien. te amo demasiado mi nina, tanto que
+      me faltarían vidas para poder demostrarte todo lo que siento por ti, eres lo mas valioso que tengo y nunca dudes 
+      de lo mucho que te amo, porque hay lugares en mi corazon, que son mas tuyos que míos.
+    </p>
+    <p>
+      Le doy las gracias al mundo por haber cruzado nuestros caminos, pero también te doy las gracias a ti, 
+      por siempre estar para mi, por siempre darme tu tiempo, tu amor y tu cariño. Espero siempre poder hacerte tan feliz 
+      como tu lo haces conmigo, te amo y te extraño demasiado mi amor. ♡
+    </p>
+    <p>
+      Felises 7 mesess. ♡   PD: Cada vez falta menos para que nos veamoss, no puedo esperar para poder abrazarte, 
+      besarte y tenerte a mi laditoo. te amo mi nina hermosa.♡
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '3110';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
